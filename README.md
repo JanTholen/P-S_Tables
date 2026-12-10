@@ -8,7 +8,7 @@ Open the repository root in Overleaf (select main.tex and pdfLaTeX), or run:
 
     latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 
-Use a current TeX Live or MiKTeX distribution with latexmk, PGF/TikZ, PGFPlots, siunitx and standard LaTeX packages. Run from the repository root. The build requires no shell escape or external fonts. Use the monochrome class option for black-and-white printing.
+Use a current TeX Live or MiKTeX distribution with latexmk, PGF/TikZ, PGFPlots, siunitx and standard LaTeX packages. Run from the repository root. The build requires no shell escape or external fonts. Use the printmono class option for black-and-white printing.
 
 ## Structure
 

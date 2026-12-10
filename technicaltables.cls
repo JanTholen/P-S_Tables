@@ -1,7 +1,7 @@
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
 \ProvidesClass{technicaltables}[2026/12/10 v0.1 Technical reference tables]
 \newif\ifTTmono
-\DeclareOption{monochrome}{\TTmonotrue}
+\DeclareOption{printmono}{\TTmonotrue}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
 \ProcessOptions\relax
 \LoadClass[a4paper,10pt]{article}
