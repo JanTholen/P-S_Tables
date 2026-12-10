@@ -1,0 +1,380 @@
+\newcommand{\RectSupport}[1]{%
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center)]
+\draw[tt body] (0,0) rectangle (1,1.15);
+\foreach \edge in {#1}{%
+\def\B{B}\def\T{T}\def\L{L}\def\R{R}\def\curr{\edge}
+\ifx\curr\B\fill[pattern=north east lines] (0,-.12) rectangle (1,0);\fi
+\ifx\curr\T\fill[pattern=north east lines] (0,1.15) rectangle (1,1.27);\fi
+\ifx\curr\L\fill[pattern=north east lines] (-.12,0) rectangle (0,1.15);\fi
+\ifx\curr\R\fill[pattern=north east lines] (1,0) rectangle (1.12,1.15);\fi}
+\draw[tt dimension] (0,-.27)--node[below,font=\scriptsize]{$\ell_x$}(1,-.27);
+\draw[tt dimension] (-.27,0)--node[left,font=\scriptsize]{$\ell_y$}(-.27,1.15);
+\end{tikzpicture}}
+\clearpage
+\TTtable[Original Table 2, p.\ D.2; Stiglat/Wippel (1983)]{tab:plates-t2-1}{Rectangular plates: uniform load, cases 1--3}
+\TTparameters{$\nu=0$, $p$: uniform transverse pressure, $\ell_x,\ell_y$: spans.
+\quad $m=p\ell_x\ell_y/\alpha$ (signed divisor $\alpha$ in table).}
+\TTnote{All four edges are supported; hatching marks full rotational restraint. Subscripts $f$ and $s$ refer to field and support moments.}
+\noindent
+\begin{minipage}[t]{.325\linewidth}\centering\scriptsize
+\textbf{Case 1}\par\smallskip
+\RectSupport{}\par\smallskip
+\setlength{\tabcolsep}{2pt}
+\TTcsv[columns/ratio/.style={column name={$\ell_y/\ell_x$}},columns/c0/.style={column name={$m_{xf}$}},columns/c1/.style={column name={$m_{yf}$}},columns/c2/.style={column name={$m_{xy}$}}]{data/plates/t2-case1.csv}
+\end{minipage}\hfill 
+\begin{minipage}[t]{.325\linewidth}\centering\scriptsize
+\textbf{Case 2}\par\smallskip
+\RectSupport{B}\par\smallskip
+\setlength{\tabcolsep}{2pt}
+\TTcsv[columns/ratio/.style={column name={$\ell_y/\ell_x$}},columns/c0/.style={column name={$m_{xf}$}},columns/c1/.style={column name={$m_{yf}$}},columns/c2/.style={column name={$m_{ys}$}},columns/c3/.style={column name={$m_{xy}$}}]{data/plates/t2-case2.csv}
+\end{minipage}\hfill 
+\begin{minipage}[t]{.325\linewidth}\centering\scriptsize
+\textbf{Case 3}\par\smallskip
+\RectSupport{T,B}\par\smallskip
+\setlength{\tabcolsep}{2pt}
+\TTcsv[columns/ratio/.style={column name={$\ell_y/\ell_x$}},columns/c0/.style={column name={$m_{xf}$}},columns/c1/.style={column name={$m_{yf}$}},columns/c2/.style={column name={$m_{ys}$}}]{data/plates/t2-case3.csv}
+\end{minipage}\par 
+\clearpage
+\TTtable[Original Table 2, p.\ D.2; Stiglat/Wippel (1983)]{tab:plates-t2-2}{Rectangular plates: uniform load, cases 4--6}
+\TTparameters{$\nu=0$, $p$: uniform transverse pressure, $\ell_x,\ell_y$: spans.
+\quad $m=p\ell_x\ell_y/\alpha$ (signed divisor $\alpha$ in table).}
+\TTnote{All four edges are supported; hatching marks full rotational restraint. Subscripts $f$ and $s$ refer to field and support moments.}
+\noindent
+\begin{minipage}[t]{.325\linewidth}\centering\scriptsize
+\textbf{Case 4}\par\smallskip
+\RectSupport{B,R}\par\smallskip
+\setlength{\tabcolsep}{2pt}
+\TTcsv[columns/ratio/.style={column name={$\ell_y/\ell_x$}},columns/c0/.style={column name={$m_{xf}$}},columns/c1/.style={column name={$m_{yf}$}},columns/c2/.style={column name={$m_{xs}$}},columns/c3/.style={column name={$m_{ys}$}},columns/c4/.style={column name={$m_{xy}$}}]{data/plates/t2-case4.csv}
+\end{minipage}\hfill 
+\begin{minipage}[t]{.325\linewidth}\centering\scriptsize
+\textbf{Case 5}\par\smallskip
+\RectSupport{L,B,R}\par\smallskip
+\setlength{\tabcolsep}{2pt}
+\TTcsv[columns/ratio/.style={column name={$\ell_y/\ell_x$}},columns/c0/.style={column name={$m_{xf}$}},columns/c1/.style={column name={$m_{yf}$}},columns/c2/.style={column name={$m_{xs}$}},columns/c3/.style={column name={$m_{ys}$}}]{data/plates/t2-case5.csv}
+\end{minipage}\hfill 
+\begin{minipage}[t]{.325\linewidth}\centering\scriptsize
+\textbf{Case 6}\par\smallskip
+\RectSupport{T,L,B,R}\par\smallskip
+\setlength{\tabcolsep}{2pt}
+\TTcsv[columns/ratio/.style={column name={$\ell_y/\ell_x$}},columns/c0/.style={column name={$m_{xf}$}},columns/c1/.style={column name={$m_{yf}$}},columns/c2/.style={column name={$m_{xs}$}},columns/c3/.style={column name={$m_{ys}$}}]{data/plates/t2-case6.csv}
+\end{minipage}\par 
+\clearpage
+\TTtable[Original Table 3, p.\ D.3; Pieper/Martens (1967)]{tab:plates-t3-1}{Rectangular plates: partial restraint (1/3)}
+\TTparameters{$\nu=0$; field moments for restraint ratio $0.5$, support moments for full restraint.}
+\[
+m_{xf}=\frac{q\ell_x^2}{f_x},\quad
+m_{yf}=\frac{q\ell_x^2}{f_y},\quad
+m_{xs}=-\frac{q\ell_x^2}{s_x},\quad
+m_{ys}=-\frac{q\ell_x^2}{s_y}.
+\]
+\noindent
+\begin{minipage}[t]{.325\linewidth}\centering\scriptsize
+\textbf{Table 3.1}\par\smallskip
+\RectSupport{}\par\smallskip
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$\ell_y/\ell_x$ & $f_x$ & $f_y$\\
+\midrule
+1.0 & 27.2 & 27.2\\
+1.1 & 22.4 & 27.9\\
+1.2 & 19.1 & 29.1\\
+1.3 & 16.8 & 30.9\\
+1.4 & 15.0 & 32.8\\
+1.5 & 13.7 & 34.7\\
+1.6 & 12.7 & 36.1\\
+1.7 & 11.9 & 37.3\\
+1.8 & 11.3 & 38.5\\
+1.9 & 10.8 & 39.4\\
+2.0 & 10.4 & 40.3\\
+\midrule
+$\to\infty$ & 8.0 & $\ast$\\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{.325\linewidth}\centering\scriptsize
+\textbf{Table 3.2.1}\par\smallskip
+\RectSupport{B}\par\smallskip
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$\ell_y/\ell_x$ & $f_x$ & $f_y$ & $s_y$\\
+\midrule
+1.0 & 32.8 & 29.1 & 11.9\\
+1.1 & 26.3 & 29.2 & 10.9\\
+1.2 & 22.0 & 29.8 & 10.1\\
+1.3 & 18.9 & 30.6 & 9.6\\
+1.4 & 16.7 & 31.8 & 9.2\\
+1.5 & 15.0 & 33.5 & 8.9\\
+1.6 & 13.7 & 34.8 & 8.7\\
+1.7 & 12.8 & 36.1 & 8.5\\
+1.8 & 12.0 & 37.3 & 8.4\\
+1.9 & 11.4 & 38.4 & 8.3\\
+2.0 & 10.9 & 39.5 & 8.2\\
+\midrule
+$\to\infty$ & 8.0 & $\ast$ & 8.0\\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{.325\linewidth}\centering\scriptsize
+\textbf{Table 3.2.2}\par\smallskip
+\RectSupport{R}\par\smallskip
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$\ell_y/\ell_x$ & $f_x$ & $f_y$ & $s_x$\\
+\midrule
+1.0 & 29.1 & 32.8 & 11.9\\
+1.1 & 24.6 & 34.5 & 10.9\\
+1.2 & 21.5 & 36.8 & 10.2\\
+1.3 & 19.2 & 38.8 & 9.7\\
+1.4 & 17.5 & 40.9 & 9.3\\
+1.5 & 16.2 & 42.7 & 9.0\\
+1.6 & 15.2 & 44.1 & 8.8\\
+1.7 & 14.4 & 45.3 & 8.6\\
+1.8 & 13.8 & 45.5 & 8.4\\
+1.9 & 13.3 & 47.2 & 8.3\\
+2.0 & 12.9 & 47.9 & 8.3\\
+\midrule
+$\to\infty$ & 10.2 & $\ast$ & 8.0\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par
+\TTnote{$\ast$: original limiting marker for $f_y$; it is not a finite divisor. The hatched edges indicate the restraint pattern. Unhatched edges remain supported.}
+\clearpage
+\TTtable[Original Table 3, p.\ D.4; Pieper/Martens (1967)]{tab:plates-t3-2}{Rectangular plates: partial restraint (2/3)}
+\TTparameters{$\nu=0$; field moments for restraint ratio $0.5$, support moments for full restraint.}
+\[
+m_{xf}=\frac{q\ell_x^2}{f_x},\quad
+m_{yf}=\frac{q\ell_x^2}{f_y},\quad
+m_{xs}=-\frac{q\ell_x^2}{s_x},\quad
+m_{ys}=-\frac{q\ell_x^2}{s_y}.
+\]
+\noindent
+\begin{minipage}[t]{.325\linewidth}\centering\scriptsize
+\textbf{Table 3.3.1}\par\smallskip
+\RectSupport{T,B}\par\smallskip
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$\ell_y/\ell_x$ & $f_x$ & $f_y$ & $s_y$\\
+\midrule
+1.0 & 38.0 & 30.6 & 14.3\\
+1.1 & 30.2 & 30.2 & 12.7\\
+1.2 & 24.8 & 30.3 & 11.5\\
+1.3 & 21.1 & 31.0 & 10.7\\
+1.4 & 18.4 & 32.2 & 10.0\\
+1.5 & 16.4 & 33.8 & 9.5\\
+1.6 & 14.8 & 35.9 & 9.2\\
+1.7 & 13.6 & 38.3 & 8.9\\
+1.8 & 12.7 & 41.1 & 8.7\\
+1.9 & 12.0 & 44.9 & 8.5\\
+2.0 & 11.4 & 46.3 & 8.4\\
+\midrule
+$\to\infty$ & 8.0 & $\ast$ & 8.0\\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{.325\linewidth}\centering\scriptsize
+\textbf{Table 3.3.2}\par\smallskip
+\RectSupport{L,R}\par\smallskip
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$\ell_y/\ell_x$ & $f_x$ & $f_y$ & $s_x$\\
+\midrule
+1.0 & 30.6 & 38.0 & 14.3\\
+1.1 & 26.3 & 39.5 & 13.5\\
+1.2 & 23.2 & 41.4 & 13.0\\
+1.3 & 20.9 & 43.5 & 12.6\\
+1.4 & 19.2 & 45.6 & 12.3\\
+1.5 & 17.9 & 47.6 & 12.2\\
+1.6 & 16.9 & 49.1 & 12.0\\
+1.7 & 16.1 & 50.3 & 12.0\\
+1.8 & 15.4 & 51.3 & 12.0\\
+1.9 & 14.9 & 52.1 & 12.0\\
+2.0 & 14.5 & 52.9 & 12.0\\
+\midrule
+$\to\infty$ & 12.0 & $\ast$ & 12.0\\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{.325\linewidth}\centering\scriptsize
+\textbf{Table 3.4}\par\smallskip
+\RectSupport{B,R}\par\smallskip
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\ell_y/\ell_x$ & $f_x$ & $f_y$ & $s_x$ & $s_y$\\
+\midrule
+1.0 & 33.2 & 33.2 & 14.3 & 14.3\\
+1.1 & 27.3 & 34.1 & 12.7 & 13.6\\
+1.2 & 23.3 & 35.5 & 11.5 & 13.1\\
+1.3 & 20.6 & 37.7 & 10.7 & 12.8\\
+1.4 & 18.5 & 39.9 & 10.0 & 12.6\\
+1.5 & 16.9 & 41.9 & 9.6 & 12.4\\
+1.6 & 15.8 & 43.5 & 9.2 & 12.3\\
+1.7 & 14.9 & 44.9 & 8.9 & 12.2\\
+1.8 & 14.2 & 46.2 & 8.7 & 12.2\\
+1.9 & 13.6 & 47.2 & 8.5 & 12.2\\
+2.0 & 13.1 & 48.3 & 8.4 & 12.2\\
+\midrule
+$\to\infty$ & 10.2 & $\ast$ & 8.0 & 11.2\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par
+\TTnote{$\ast$: original limiting marker for $f_y$; it is not a finite divisor. The hatched edges indicate the restraint pattern. Unhatched edges remain supported.}
+\clearpage
+\TTtable[Original Table 3, p.\ D.5; Pieper/Martens (1967)]{tab:plates-t3-3}{Rectangular plates: partial restraint (3/3)}
+\TTparameters{$\nu=0$; field moments for restraint ratio $0.5$, support moments for full restraint.}
+\[
+m_{xf}=\frac{q\ell_x^2}{f_x},\quad
+m_{yf}=\frac{q\ell_x^2}{f_y},\quad
+m_{xs}=-\frac{q\ell_x^2}{s_x},\quad
+m_{ys}=-\frac{q\ell_x^2}{s_y}.
+\]
+\noindent
+\begin{minipage}[t]{.325\linewidth}\centering\scriptsize
+\textbf{Table 3.5.1}\par\smallskip
+\RectSupport{L,B,R}\par\smallskip
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\ell_y/\ell_x$ & $f_x$ & $f_y$ & $s_x$ & $s_y$\\
+\midrule
+1.0 & 33.5 & 37.3 & 16.2 & 18.3\\
+1.1 & 28.2 & 38.7 & 14.8 & 17.7\\
+1.2 & 24.4 & 40.4 & 13.9 & 17.5\\
+1.3 & 21.8 & 42.7 & 13.2 & 17.5\\
+1.4 & 19.8 & 45.1 & 12.7 & 17.5\\
+1.5 & 18.3 & 47.5 & 12.5 & 17.5\\
+1.6 & 17.2 & 49.5 & 12.3 & 17.5\\
+1.7 & 16.3 & 51.4 & 12.2 & 17.5\\
+1.8 & 15.6 & 53.3 & 12.1 & 17.5\\
+1.9 & 15.0 & 55.1 & 12.0 & 17.5\\
+2.0 & 14.6 & 56.9 & 12.0 & 17.5\\
+\midrule
+$\to\infty$ & 12.0 & $\ast$ & 12.0 & 17.5\\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{.325\linewidth}\centering\scriptsize
+\textbf{Table 3.5.2}\par\smallskip
+\RectSupport{T,B,R}\par\smallskip
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\ell_y/\ell_x$ & $f_x$ & $f_y$ & $s_x$ & $s_y$\\
+\midrule
+1.0 & 37.3 & 33.6 & 18.3 & 16.2\\
+1.1 & 30.3 & 34.1 & 15.4 & 14.8\\
+1.2 & 25.3 & 35.1 & 13.5 & 13.9\\
+1.3 & 22.0 & 37.3 & 12.2 & 13.3\\
+1.4 & 19.5 & 39.8 & 11.2 & 13.0\\
+1.5 & 17.7 & 43.1 & 10.6 & 12.7\\
+1.6 & 16.4 & 46.6 & 10.1 & 12.6\\
+1.7 & 15.4 & 52.3 & 9.7 & 12.5\\
+1.8 & 14.6 & 55.5 & 9.4 & 12.4\\
+1.9 & 13.9 & 60.5 & 9.0 & 12.3\\
+2.0 & 13.4 & 66.1 & 8.9 & 12.3\\
+\midrule
+$\to\infty$ & 10.2 & $\ast$ & 8.0 & 11.2\\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{.325\linewidth}\centering\scriptsize
+\textbf{Table 3.6}\par\smallskip
+\RectSupport{T,L,B,R}\par\smallskip
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\ell_y/\ell_x$ & $f_x$ & $f_y$ & $s_x$ & $s_y$\\
+\midrule
+1.0 & 36.8 & 36.8 & 19.4 & 19.4\\
+1.1 & 30.2 & 38.1 & 17.1 & 18.4\\
+1.2 & 25.7 & 40.4 & 15.5 & 17.9\\
+1.3 & 22.7 & 43.5 & 14.5 & 17.6\\
+1.4 & 20.4 & 47.1 & 13.7 & 17.5\\
+1.5 & 18.7 & 50.6 & 13.2 & 17.5\\
+1.6 & 17.5 & 52.8 & 12.8 & 17.5\\
+1.7 & 16.5 & 54.5 & 12.5 & 17.5\\
+1.8 & 15.7 & 56.1 & 12.3 & 17.5\\
+1.9 & 15.1 & 57.3 & 12.1 & 17.5\\
+2.0 & 14.7 & 58.3 & 12.0 & 17.5\\
+\midrule
+$\to\infty$ & 12.0 & $\ast$ & 12.0 & 17.5\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par
+\TTnote{$\ast$: original limiting marker for $f_y$; it is not a finite divisor. The hatched edges indicate the restraint pattern. Unhatched edges remain supported.}
+\clearpage
+\TTtable[Original Table 4, p.\ D.6; Bittner (1938)]{tab:plates-t4}{Simply supported rectangular plate: sinusoidal edge moment}
+\TTgeometry{\begin{tikzpicture}[scale=.85]
+\draw[tt body] (0,0) rectangle (3,2);
+\draw[tt axis] (0,0)--(3.55,0) node[right]{$x$};
+\draw[tt axis] (0,0)--(0,2.4) node[above]{$y$};
+\draw[TTdisp,dashed] (0,1)--(3,1) node[right,font=\scriptsize]{$y=\ell_y/2$};
+\draw[TTload,thick,domain=0:2,samples=35] plot ({-.55*sin(90*\x)},\x);
+\node[TTload,left] at (-.58,1){$m_x(0,y)$};
+\draw[tt dimension] (0,-.25)--node[below]{$\ell_x$}(3,-.25);
+\draw[tt dimension] (3.3,0)--node[right]{$\ell_y$}(3.3,2);
+\end{tikzpicture}}{All edges can rotate freely; $\nu=0$.
+\[
+m_x(0,y)=M\sin\left(\frac{\pi y}{\ell_y}\right)
+\]
+Use the coefficients below in section $y=\ell_y/2$ with $\xi=x/\ell_x$. Original tables are for $M=1$; multiply by the applied amplitude $M$.}
+\TTblock{Coefficients $m_x/M$}{}
+\begin{center}\scriptsize\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}rrrrrrrrrrrr@{}}
+\toprule
+$\ell_y/\ell_x$ & 0.00 & 0.10 & 0.20 & 0.30 & 0.40 & 0.50 & 0.60 & 0.70 & 0.80 & 0.90 & 1.00\\
+\midrule
+0.500 & 1.000 & 0.366 & 0.106 & 0.009 & -0.021 & -0.024 & -0.020 & -0.014 & -0.008 & -0.004 & 0.000\\
+1.000 & 1.000 & 0.618 & 0.370 & 0.212 & 0.114 & 0.056 & 0.023 & 0.006 & -0.001 & -0.002 & 0.000\\
+1.500 & 1.000 & 0.730 & 0.528 & 0.378 & 0.266 & 0.185 & 0.125 & 0.081 & 0.048 & 0.023 & 0.000\\
+2.000 & 1.000 & 0.789 & 0.619 & 0.482 & 0.371 & 0.280 & 0.206 & 0.144 & 0.092 & 0.044 & 0.000\\
+\bottomrule
+\end{tabular}
+\end{center}
+\TTblock{Coefficients $m_y/M$}{}
+\begin{center}\scriptsize\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}rrrrrrrrrrrr@{}}
+\toprule
+$\ell_y/\ell_x$ & 0.00 & 0.10 & 0.20 & 0.30 & 0.40 & 0.50 & 0.60 & 0.70 & 0.80 & 0.90 & 1.00\\
+\midrule
+0.500 & 0.000 & 0.168 & 0.179 & 0.143 & 0.102 & 0.068 & 0.043 & 0.026 & 0.014 & 0.006 & 0.000\\
+1.000 & 0.000 & 0.112 & 0.161 & 0.173 & 0.164 & 0.144 & 0.117 & 0.088 & 0.059 & 0.029 & 0.000\\
+1.500 & 0.000 & 0.074 & 0.117 & 0.135 & 0.137 & 0.128 & 0.110 & 0.086 & 0.059 & 0.030 & 0.000\\
+2.000 & 0.000 & 0.051 & 0.082 & 0.098 & 0.102 & 0.097 & 0.085 & 0.068 & 0.047 & 0.024 & 0.000\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[tt plot,width=.48\linewidth,height=49mm,xlabel={$\xi$},ylabel={$m_x/M$},legend style={font=\tiny,at={(.98,.98)},anchor=north east}]
+\addplot[black,solid] coordinates {(0,1.000) (0.1,0.366) (0.2,0.106) (0.3,0.009) (0.4,-0.021) (0.5,-0.024) (0.6,-0.020) (0.7,-0.014) (0.8,-0.008) (0.9,-0.004) (1,0.000)};
+\addlegendentry{0.5}
+\addplot[black,dashed] coordinates {(0,1.000) (0.1,0.618) (0.2,0.370) (0.3,0.212) (0.4,0.114) (0.5,0.056) (0.6,0.023) (0.7,0.006) (0.8,-0.001) (0.9,-0.002) (1,0.000)};
+\addlegendentry{1}
+\addplot[black,dotted] coordinates {(0,1.000) (0.1,0.730) (0.2,0.528) (0.3,0.378) (0.4,0.266) (0.5,0.185) (0.6,0.125) (0.7,0.081) (0.8,0.048) (0.9,0.023) (1,0.000)};
+\addlegendentry{1.5}
+\addplot[black,dashdotted] coordinates {(0,1.000) (0.1,0.789) (0.2,0.619) (0.3,0.482) (0.4,0.371) (0.5,0.280) (0.6,0.206) (0.7,0.144) (0.8,0.092) (0.9,0.044) (1,0.000)};
+\addlegendentry{2}
+\addplot[TTdisp,thin] coordinates {(0,1) (1,0)};
+\addlegendentry{$\infty$}
+\end{axis}\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[tt plot,width=.48\linewidth,height=49mm,xlabel={$\xi$},ylabel={$m_y/M$},y dir=reverse,legend style={font=\tiny,at={(.98,.98)},anchor=north east}]
+\addplot[black,solid] coordinates {(0,0.000) (0.1,0.168) (0.2,0.179) (0.3,0.143) (0.4,0.102) (0.5,0.068) (0.6,0.043) (0.7,0.026) (0.8,0.014) (0.9,0.006) (1,0.000)};
+\addlegendentry{0.5}
+\addplot[black,dashed] coordinates {(0,0.000) (0.1,0.112) (0.2,0.161) (0.3,0.173) (0.4,0.164) (0.5,0.144) (0.6,0.117) (0.7,0.088) (0.8,0.059) (0.9,0.029) (1,0.000)};
+\addlegendentry{1}
+\addplot[black,dotted] coordinates {(0,0.000) (0.1,0.074) (0.2,0.117) (0.3,0.135) (0.4,0.137) (0.5,0.128) (0.6,0.110) (0.7,0.086) (0.8,0.059) (0.9,0.030) (1,0.000)};
+\addlegendentry{1.5}
+\addplot[black,dashdotted] coordinates {(0,0.000) (0.1,0.051) (0.2,0.082) (0.3,0.098) (0.4,0.102) (0.5,0.097) (0.6,0.085) (0.7,0.068) (0.8,0.047) (0.9,0.024) (1,0.000)};
+\addlegendentry{2}
+\addplot[TTdisp,thin] coordinates {(0,0) (1,0)};
+\addlegendentry{$\infty$}
+\end{axis}\end{tikzpicture}
+\end{center}
+\TTnote{Finite-ratio curves connect the printed coefficients linearly; the infinity curves are the strip limit.}
