@@ -1,0 +1,13 @@
+% Build from this directory: latexmk -pdf main.tex
+\documentclass{technicaltables}
+% Optional: \documentclass[printmono]{technicaltables}
+\input{config}
+\input{notation}
+\begin{document}
+\TTcover
+\tableofcontents
+\listoftables
+\clearpage
+\input{examples/demo}
+% Replace the demonstration with your own chapter inputs.
+\end{document}

@@ -1,0 +1,92 @@
+\TTsection{Template examples}
+\TTnote{All entries on the following pages are layout demonstrations, not
+reference data. Numerical CSV values are synthetic.}
+
+\TTtable[Layout example -- illustrative only]{tab:demo-geometry}{Geometry and formulas}
+\TTgeometry{%
+  \begin{tikzpicture}[scale=.84]
+    \draw[tt body] (0,0) rectangle (4,2.4);
+    \draw[tt axis] (0,0)--(4.65,0) node[right,tt label]{$x$};
+    \draw[tt axis] (0,0)--(0,2.95) node[above,tt label]{$y$};
+    \draw[tt extension] (0,0)--(0,-.55) (4,0)--(4,-.55);
+    \draw[tt dimension] (0,-.42)--node[below,tt label]{$a$}(4,-.42);
+    \draw[tt extension] (4,0)--(4.55,0) (4,2.4)--(4.55,2.4);
+    \draw[tt dimension] (4.42,0)--node[right,tt label]{$b$}(4.42,2.4);
+    \foreach \x in {.5,1.25,2,2.75,3.5}
+      \draw[tt load] (\x,3.15)--(\x,2.4);
+    \node[tt label,text=TTload] at (2,3.4) {$p$};
+  \end{tikzpicture}%
+}{%
+  \TTparameters{$a,b$: dimensions; $t$: additional length parameter.}
+  \TTrequirements{Illustrative geometry only; no physical model assumed.}
+  \TTformula{A=ab}
+  \small Example of a principal formula.
+}
+\begin{tabularx}{\linewidth}{@{}L C L@{}}
+\toprule
+\TTth{Quantity} & \TTth{Expression} & \TTth{Unit (SI)}\\
+\midrule
+Area & $ab$ & $\si{\metre\squared}$\\
+Perimeter & $2(a+b)$ & $\si{\metre}$\\
+Length parameter & $t$ & $\si{\metre}$\\
+\bottomrule
+\end{tabularx}
+\TTnote{Place geometry, assumptions and sign conventions close to the
+relevant formulas. Keep source references visible; avoid unnecessary factors.}
+
+\TTtable[Layout example -- synthetic data]{tab:demo-csv}{Numerical coefficients}
+\begin{center}
+\TTcsv[columns={ratio,c1,c2},
+  columns/ratio/.style={column name={$\beta$},column type={c}},
+  columns/c1/.style={column name={$c_1$},column type={r}},
+  columns/c2/.style={column name={$c_2$},column type={r}}]{data/demo.csv}
+\end{center}
+\TTnote{CSV data are stored separately and printed without changing their precision.
+See also \TTref{tab:demo-geometry}.}
+
+\clearpage
+\TTtable[Layout example -- analytical illustration]{tab:demo-plot}{Function diagram}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[tt plot,width=.9\linewidth,height=68mm,
+  xlabel={$x$},ylabel={$f(x)$},domain=0:5,samples=101]
+  \addplot[TTdisp,thick] {exp(-x)};
+  \addlegendentry{$e^{-x}$}
+  \addplot[TTload,thick,dashed] {exp(-x)*cos(deg(x))};
+  \addlegendentry{$e^{-x}\cos x$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\TTnote{Use line styles as well as color, so printed graphs remain distinguishable.}
+
+\TTtable[Layout example -- illustrative only]{tab:demo-long}{Multipage table pattern}
+\begin{longtable}{@{}p{.26\linewidth}p{.42\linewidth}p{.23\linewidth}@{}}
+\toprule
+\TTth{Load case} & \TTth{Result} & \TTth{Reference}\\
+\midrule
+\endfirsthead
+\toprule
+\TTth{Load case} & \TTth{Result} & \TTth{Reference}\\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\footnotesize Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Illustrative case A & Formula or numerical coefficient & Source A\\
+Illustrative case B & Formula or numerical coefficient & Source B\\
+\end{longtable}
+
+\begin{landscape}
+\TTtable[Layout example -- illustrative only]{tab:demo-wide}{Wide table layout}
+\begin{tabularx}{\linewidth}{@{}L C C C C C@{}}
+\toprule
+\TTth{Case} & \TTth{Geometry} & \TTth{Input} & \TTth{Result 1} & \TTth{Result 2} & \TTth{Validity}\\
+\midrule
+Example A & Sketch & Parameter & Formula & Formula & Assumptions\\
+Example B & Sketch & Parameter & Formula & Formula & Assumptions\\
+\bottomrule
+\end{tabularx}
+\TTnote{Use landscape pages for genuinely wide tables rather than shrinking formulas to unreadable sizes.}
+\end{landscape}
