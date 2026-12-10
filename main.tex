@@ -1,0 +1,19 @@
+% Compile from the repository root: latexmk -pdf main.tex
+\documentclass{technicaltables}
+% For black-and-white printing: \documentclass[monochrome]{technicaltables}
+\input{config}
+\input{notation}
+\begin{document}
+\TTcover
+\tableofcontents
+\listoftables
+\clearpage
+
+% Template demonstrations only. Remove this input for the actual reference book.
+\input{examples/demo}
+
+% Enable the subject chapters when their verified contents are ready.
+% \input{chapters/plates}
+% \input{chapters/2d-shells}
+% \input{chapters/shells}
+\end{document}
