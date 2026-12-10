@@ -1,0 +1,242 @@
+% Original Tables 5--8 (D.7--D.10).
+% Load cases retained; internal forces and deformations grouped by case.
+% Original thickness h -> t; Poisson ratio mu -> nu;
+% original circumferential moment m_phi -> m_theta; point force P -> P_0.
+\newcommand{\PlateAnalyticSketch}[2]{%
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center)]
+\def\geo{#1}\def\disc{disc}\def\inner{inner}\def\outer{outer}
+\def\ri{.8}\def\ro{3.3}\def\sa{.8}\def\rb{3.3}\def\ra{.8}
+\ifx\geo\disc\def\ri{0}\def\sa{3.3}\def\rb{2}\def\ra{3.3}\fi
+\ifx\geo\outer\def\sa{3.3}\def\rb{.8}\def\ra{3.3}\fi
+\draw[tt centerline] (0,-.8)--(0,1.05);
+\draw[tt geometry,line width=1.4pt] (\ri,0)--(\ro,0);
+\draw[tt support] (\sa,0)--++(-.14,-.24)--++(.28,0)--cycle;
+\draw[tt support] (\sa-.22,-.27)--(\sa+.22,-.27);
+\draw[tt axis] (0,-.42)--(3.75,-.42) node[right]{$r$};
+\draw[tt extension] (\ra,-.05)--(\ra,-.92);
+\draw[tt dimension] (0,-.85)--node[below,font=\scriptsize]{$a$}(\ra,-.85);
+\def\lc{#2}\def\full{full}\def\patch{patch}\def\point{point}\def\ring{ring}\def\ma{ma}\def\mb{mb}
+\ifx\lc\full
+ \draw[TTload,thin] (\ri,.76)--(\ro,.76);
+ \foreach \i in {0,...,6}{\pgfmathsetmacro{\xx}{\ri+(\ro-\ri)*\i/6}\draw[tt load] (\xx,.76)--(\xx,.04);}
+ \node[TTload,above] at ({(\ri+\ro)/2},.76){$p$};
+\fi
+\ifx\lc\patch
+ \draw[TTload,thin] (0,.76)--(\rb,.76);
+ \foreach \i in {0,...,5}{\pgfmathsetmacro{\xx}{\rb*\i/5}\draw[tt load] (\xx,.76)--(\xx,.04);}
+ \node[TTload,above] at ({\rb/2},.76){$p$};
+\fi
+\ifx\lc\point
+ \draw[tt load] (0,.9)--(0,.04); \node[TTload,right] at (0,.75){$P_0$};
+\fi
+\ifx\lc\ring
+ \ifx\geo\inner \draw[tt load] (\rb,-.7)--(\rb,-.04); \node[TTload,right] at (\rb,-.6){$P$};
+ \else \draw[tt load] (\rb,.9)--(\rb,.04); \node[TTload,right] at (\rb,.75){$P$};\fi
+\fi
+\ifx\lc\ma
+ \ifx\geo\inner
+ \draw[tt load] (\ra-.07,.32) arc[start angle=95,end angle=265,radius=.32];
+ \else \draw[tt load] (\ra+.08,-.32) arc[start angle=-85,end angle=85,radius=.32];\fi
+ \node[TTload,above] at (\ra,.42){$M$};
+\fi
+\ifx\lc\mb
+ \ifx\geo\inner
+ \draw[tt load] (\rb+.08,-.32) arc[start angle=-85,end angle=85,radius=.32];
+ \else \draw[tt load] (\rb-.07,.32) arc[start angle=95,end angle=265,radius=.32];\fi
+ \node[TTload,above] at (\rb,.42){$M$};
+\fi
+\ifx\geo\disc
+ \ifx\lc\patch\draw[tt extension] (\rb,0)--(\rb,-.7);\draw[tt dimension] (0,-.62)--node[below,font=\scriptsize]{$b$}(\rb,-.62);\fi
+ \ifx\lc\ring\draw[tt extension] (\rb,0)--(\rb,-.7);\draw[tt dimension] (0,-.62)--node[below,font=\scriptsize]{$b$}(\rb,-.62);\fi
+\else
+ \draw[tt extension] (\rb,0)--(\rb,-.65);
+ \draw[tt dimension] (0,-.62)--node[below,font=\scriptsize]{$b$}(\rb,-.62);
+\fi
+\end{tikzpicture}}
+\newcommand{\CircularCase}[2]{\TTgeometry{\PlateAnalyticSketch{disc}{#1}}{#2\par $a=r_o$, $\rho=r/a$, $w(a)=0$.}}
+\newcommand{\AnnularCase}[2]{\TTgeometry{\PlateAnalyticSketch{outer}{#1}\par\smallskip\PlateAnalyticSketch{inner}{#1}}{#2\par $a$: supported radius, $b$: other edge, $\rho=r/a$, $\beta=b/a$.
+\par Upper sketch: $a=r_o$; lower sketch: $a=r_i$.
+\par $w(a)=0$.}}
+\newcommand{\PlateMaterial}{\TTparameters{$t$: thickness, $\nu$: Poisson ratio; \quad $K=Et^3/[12(1-\nu^2)]$. \quad $m_\theta$ denotes the circumferential moment ($m_\varphi$ in the original). $w'=dw/dr$.}}
+\newcommand{\PlateResults}{\textsf{\bfseries\color{TTaccent}Internal forces}\par\nobreak}
+\newcommand{\PlateDeflections}{\textsf{\bfseries\color{TTaccent}Deformations}\par\nobreak}
+\clearpage
+\TTtable[Original Tables 5--6, pp.\ D.7--D.8]{tab:plates-circular-pressure}{Circular plate: uniform pressure}
+\CircularCase{full}{Simply supported circular plate; $p$ acts on the entire plate.}
+\PlateMaterial
+\PlateResults
+\begin{align*}
+m_r&=\frac{pa^2}{16}(3+\nu)(1-\rho^2),\\
+m_\theta&=\frac{pa^2}{16}\left[2(1-\nu)+(1+3\nu)(1-\rho^2)\right],&
+q_r&=-\frac{pr}{2}.
+\end{align*}
+\PlateDeflections
+\begin{align*}
+w(r)&=\frac{pa^4}{64K(1+\nu)}
+ [(5+\nu)-2(3+\nu)\rho^2+(1+\nu)\rho^4],\\
+w(0)&=\frac{pa^4}{64K}\frac{5+\nu}{1+\nu},&
+w'(a)&=-\frac{pa^3}{8K(1+\nu)}.
+\end{align*}
+\TTnote{Positive $w$ is downward and $r$ increases away from the centre. Negative $w'(a)$ means a decreasing downward displacement.}
+
+\TTtable[Original Tables 5--6, pp.\ D.7--D.8]{tab:plates-circular-point}{Circular plate: central point force}
+\CircularCase{point}{$P_0$ is a total force [force], not a circumferential line load.}
+\PlateResults
+\begin{align*}
+m_r&=-\frac{P_0}{4\pi}(1+\nu)\ln\rho,\\
+m_\theta&=\frac{P_0}{4\pi}[(1-\nu)-(1+\nu)\ln\rho],&
+q_r&=-\frac{P_0}{2\pi r}.
+\end{align*}
+\PlateDeflections
+\begin{align*}
+w(r)&=\frac{P_0a^2}{16\pi K}
+ \left[\frac{3+\nu}{1+\nu}(1-\rho^2)+2\rho^2\ln\rho\right],\\
+w(0)&=\frac{P_0a^2}{16\pi K}\frac{3+\nu}{1+\nu},&
+w'(a)&=-\frac{P_0a}{4\pi K(1+\nu)}.
+\end{align*}
+\TTnote{For the centre use the limiting deflection. The moments and shear are singular there.}
+
+\clearpage
+\TTtable[Original Tables 5--6, pp.\ D.7--D.8]{tab:plates-circular-patch}{Circular plate: pressure on a concentric patch}
+\CircularCase{patch}{$p$ acts on $0\le r\le b$; $0<b\le a$, $\beta=b/a$.}
+\PlateMaterial
+\PlateResults
+\TTblock{Inside loaded region, $\rho\le\beta$}{%
+\begin{align*}
+\kappa&=[4-(1-\nu)\beta^2-4(1+\nu)\ln\beta]\beta^2,\\
+m_r&=\frac{pa^2}{16}[\kappa-(3+\nu)\rho^2],\\
+m_\theta&=\frac{pa^2}{16}[\kappa-(1+3\nu)\rho^2],&
+q_r&=-\frac{pr}{2}.
+\end{align*}}
+\TTblock{Outside loaded region, $\rho\ge\beta$}{%
+\begin{align*}
+m_r&=\frac{pa^2\beta^2}{16}
+ \left[(1-\nu)\beta^2\left(\frac1{\rho^2}-1\right)-4(1+\nu)\ln\rho\right],\\
+m_\theta&=\frac{pa^2\beta^2}{16}
+ \left[4(1-\nu)-(1-\nu)\beta^2\left(1+\frac1{\rho^2}\right)-4(1+\nu)\ln\rho\right],\\
+q_r&=-\frac{pb^2}{2r}.
+\end{align*}}
+\PlateDeflections
+\begin{align*}
+w(0)&=\frac{pa^2b^2}{64K(1+\nu)}
+ [4(3+\nu)-(7+3\nu)\beta^2+4(1+\nu)\beta^2\ln\beta],\\
+w(b)&=\frac{pa^2b^2}{32K}
+ \left[\frac{2(3+\nu)-(1-\nu)\beta^2}{1+\nu}(1-\beta^2)
+ +6\beta^2\ln\beta\right],\\
+w'(a)&=-\frac{pab^2}{8K(1+\nu)}(2-\beta^2).
+\end{align*}
+\TTnote{For $\beta=1$ the result reduces to uniform pressure on the whole plate. Table 6 lists only $w(0)$ and $w(b)$ for this load case.}
+
+\clearpage
+\TTtable[Original Tables 5--6, pp.\ D.7--D.8]{tab:plates-circular-ring}{Circular plate: circumferential line load}
+\CircularCase{ring}{$P$ [force/length] acts at $r=b$, $\beta=b/a$. Total force $2\pi bP$.}
+\PlateMaterial
+\PlateResults
+\TTblock{Inside the loaded circle, $\rho\le\beta$}{%
+\[
+m_r=m_\theta=\frac{Pb}{4}[(1-\nu)(1-\beta^2)-2(1+\nu)\ln\beta],
+\qquad q_r=0.
+\]}
+\TTblock{Outside the loaded circle, $\rho\ge\beta$}{%
+\begin{align*}
+m_r&=\frac{Pb}{4}\left[(1-\nu)\beta^2\left(\frac1{\rho^2}-1\right)-2(1+\nu)\ln\rho\right],\\
+m_\theta&=\frac{Pb}{4}\left[2(1-\nu)-(1-\nu)\beta^2\left(1+\frac1{\rho^2}\right)
+ -2(1+\nu)\ln\rho\right],&
+q_r&=-P\frac br.
+\end{align*}}
+\PlateDeflections
+\begin{align*}
+w(0)&=\frac{Pa^2b}{8K(1+\nu)}[(3+\nu)(1-\beta^2)+2(1+\nu)\beta^2\ln\beta],\\
+w(b)&=\frac{Pa^2b}{8K(1+\nu)}
+ \left\{[(3+\nu)-(1-\nu)\beta^2](1-\beta^2)+4(1+\nu)\beta^2\ln\beta\right\},\\
+w'(a)&=-\frac{Pab}{2K(1+\nu)}(1-\beta^2).
+\end{align*}
+\TTtable[Original Tables 5--6, pp.\ D.7--D.8]{tab:plates-circular-moment}{Circular plate: boundary moment}
+\CircularCase{ma}{$M$ is positive when $m_r(a)=M$.}
+\[
+m_r=m_\theta=M,\quad q_r=0,\qquad
+w(r)=\frac{Ma^2}{2K(1+\nu)}(1-\rho^2).
+\]
+\[
+w(0)=\frac{Ma^2}{2K(1+\nu)},\qquad w'(a)=-\frac{Ma}{K(1+\nu)}.
+\]
+
+\clearpage
+\TTtable[Original Tables 7--8, pp.\ D.9--D.10]{tab:plates-annular-pressure}{Annular plate: uniform pressure}
+\AnnularCase{full}{$p$ acts on the whole annular surface; both support locations are included.}
+\PlateMaterial
+\PlateResults
+\begin{align*}
+\kappa_1&=(3+\nu)+4(1+\nu)\frac{\beta^2}{1-\beta^2}\ln\beta,\\
+m_r&=\frac{pa^2}{16}\left[(3+\nu)(1-\rho^2)-\beta^2\kappa_1
+ \left(\frac1{\rho^2}-1\right)+4(1+\nu)\beta^2\ln\rho\right],\\
+m_\theta&=\frac{pa^2}{16}\left[(3+\nu)-4\beta^2(1-\nu)-(1+3\nu)\rho^2
+ +\kappa_1\beta^2\left(1+\frac1{\rho^2}\right)+4(1+\nu)\beta^2\ln\rho\right],\\
+q_r&=-\frac{p}{2r}(r^2-b^2).
+\end{align*}
+\PlateDeflections
+\begin{align*}
+w(b)&=\frac{pa^4}{64K}\left\{[(5+\nu)-(7+3\nu)\beta^2]
+ \frac{1-\beta^2}{1+\nu}-\kappa_1\frac{4\beta^2}{1-\nu}\ln\beta\right\},\\
+w'(a)&=-\frac{pa^3}{8K(1+\nu)}\left\{1-2\beta^2+\frac{\beta^2}{1-\nu}\kappa_1\right\},\\
+w'(b)&=-\frac{pa^2b}{8K(1+\nu)}\left\{\frac{\kappa_1}{1-\nu}-\beta^2\right\}.
+\end{align*}
+\TTnote{The original auxiliary coefficient $\kappa_1$ is reused in both the force and deformation expressions. Its definition is unchanged.}
+
+\clearpage
+\TTtable[Original Tables 7--8, pp.\ D.9--D.10]{tab:plates-annular-line}{Annular plate: circumferential line load at edge $b$}
+\AnnularCase{ring}{$P$ [force/length] is positive downwards for $b<a$, but upwards for $b>a$, as in the original analytical diagrams.}
+\PlateMaterial
+\PlateResults
+\begin{align*}
+\kappa_2&=\frac{\beta^2}{1-\beta^2}\ln\beta,\\
+m_r&=-\frac{Pb}{2}(1+\nu)\left[\ln\rho-\kappa_2
+ \left(\frac1{\rho^2}-1\right)\right],\\
+m_\theta&=-\frac{Pb}{2}(1+\nu)\left[\ln\rho+\kappa_2
+ \left(\frac1{\rho^2}+1\right)-\frac{1-\nu}{1+\nu}\right],&
+q_r&=-P\frac br.
+\end{align*}
+\PlateDeflections
+\begin{align*}
+w(b)&=\frac{Pa^2b}{8K}\left[\frac{3+\nu}{1+\nu}(1-\beta^2)
+ +4\frac{1+\nu}{1-\nu}\frac{\beta^2}{1-\beta^2}\ln^2\beta\right],\\
+w'(a)&=-\frac{Pab}{2K(1+\nu)}\left(1-2\frac{1+\nu}{1-\nu}\kappa_2\right),\\
+w'(b)&=-\frac{Pb^2}{2K(1+\nu)}\left(1-2\frac{1+\nu}{1-\nu}
+ \frac{\ln\beta}{1-\beta^2}\right).
+\end{align*}
+\TTnote{For the numerical inner-support case (original Table 10, D.13), $P$ points downwards. Reverse the sign when applying the analytical case with $b>a$.}
+
+\TTtable[Original Tables 7--8, pp.\ D.9--D.10]{tab:plates-annular-mb}{Annular plate: moment at edge $b$}
+\AnnularCase{mb}{$M$ is positive when $m_r(b)=M$.}
+\PlateResults
+\[
+m_r=-M\frac{\beta^2}{1-\beta^2}\left(1-\frac1{\rho^2}\right),\quad
+m_\theta=-M\frac{\beta^2}{1-\beta^2}\left(1+\frac1{\rho^2}\right),\quad q_r=0.
+\]
+\PlateDeflections
+\begin{align*}
+w(b)&=-\frac{Mb^2}{2K(1+\nu)}
+ \left(1-2\frac{1+\nu}{1-\nu}\frac{\ln\beta}{1-\beta^2}\right),\\
+w'(a)&=\frac{2Mb}{K(1-\nu^2)}\frac{\beta}{1-\beta^2},&
+w'(b)&=\frac{Mb}{K(1+\nu)(1-\beta^2)}
+ \left(\beta^2+\frac{1+\nu}{1-\nu}\right).
+\end{align*}
+
+\clearpage
+\TTtable[Original Tables 7--8, pp.\ D.9--D.10]{tab:plates-annular-ma}{Annular plate: moment at supported edge $a$}
+\AnnularCase{ma}{$M$ is positive when $m_r(a)=M$.}
+\PlateMaterial
+\PlateResults
+\[
+m_r=\frac{M}{1-\beta^2}\left(1-\frac{\beta^2}{\rho^2}\right),\quad
+m_\theta=\frac{M}{1-\beta^2}\left(1+\frac{\beta^2}{\rho^2}\right),\quad q_r=0.
+\]
+\PlateDeflections
+\begin{align*}
+w(b)&=\frac{Ma^2}{2K(1+\nu)}
+ \left(1-2\frac{1+\nu}{1-\nu}\frac{\beta^2}{1-\beta^2}\ln\beta\right),\\
+w'(a)&=-\frac{Ma}{K(1+\nu)(1-\beta^2)}
+ \left(1+\frac{1+\nu}{1-\nu}\beta^2\right),&
+w'(b)&=-\frac{2Mb}{K(1-\nu^2)(1-\beta^2)}.
+\end{align*}
+\TTnote{For annular cases $\beta\ne1$, and $r$ lies between the two edge radii. Use the actual signed edge moment $m_r$, not an unsigned applied couple.}
