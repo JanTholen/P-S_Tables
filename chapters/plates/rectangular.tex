@@ -2,7 +2,7 @@
 \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center)]
 \draw[tt body] (0,0) rectangle (1,1.15);
 \foreach \edge in {#1}{%
-\def\B{B}\def\T{T}\def\L{L}\def\R{R}\def\curr{\edge}
+\def\B{B}\def\T{T}\def\L{L}\def\R{R}\edef\curr{\edge}
 \ifx\curr\B\fill[pattern=north east lines] (0,-.12) rectangle (1,0);\fi
 \ifx\curr\T\fill[pattern=north east lines] (0,1.15) rectangle (1,1.27);\fi
 \ifx\curr\L\fill[pattern=north east lines] (-.12,0) rectangle (0,1.15);\fi

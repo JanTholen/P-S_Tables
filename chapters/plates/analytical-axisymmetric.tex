@@ -30,19 +30,19 @@
  \draw[tt load] (0,.9)--(0,.04); \node[TTload,right] at (0,.75){$P_0$};
 \fi
 \ifx\lc\ring
- \ifx\geo\inner \draw[tt load] (\rb,-.7)--(\rb,-.04); \node[TTload,right] at (\rb,-.6){$P$};
+ \ifx\geo\inner \draw[tt load] (\rb,-.35)--(\rb,-.04); \node[TTload,right] at (\rb,-.18){$P$};
  \else \draw[tt load] (\rb,.9)--(\rb,.04); \node[TTload,right] at (\rb,.75){$P$};\fi
 \fi
 \ifx\lc\ma
  \ifx\geo\inner
- \draw[tt load] (\ra-.07,.32) arc[start angle=95,end angle=265,radius=.32];
+ \draw[tt load] (\ra-.07,-.32) arc[start angle=265,end angle=95,radius=.32];
  \else \draw[tt load] (\ra+.08,-.32) arc[start angle=-85,end angle=85,radius=.32];\fi
  \node[TTload,above] at (\ra,.42){$M$};
 \fi
 \ifx\lc\mb
  \ifx\geo\inner
  \draw[tt load] (\rb+.08,-.32) arc[start angle=-85,end angle=85,radius=.32];
- \else \draw[tt load] (\rb-.07,.32) arc[start angle=95,end angle=265,radius=.32];\fi
+ \else \draw[tt load] (\rb-.07,-.32) arc[start angle=265,end angle=95,radius=.32];\fi
  \node[TTload,above] at (\rb,.42){$M$};
 \fi
 \ifx\geo\disc
@@ -206,6 +206,7 @@ w'(b)&=-\frac{Pb^2}{2K(1+\nu)}\left(1-2\frac{1+\nu}{1-\nu}
 \end{align*}
 \TTnote{For the numerical inner-support case (original Table 10, D.13), $P$ points downwards. Reverse the sign when applying the analytical case with $b>a$.}
 
+\clearpage
 \TTtable[Original Tables 7--8, pp.\ D.9--D.10]{tab:plates-annular-mb}{Annular plate: moment at edge $b$}
 \AnnularCase{mb}{$M$ is positive when $m_r(b)=M$.}
 \PlateResults
@@ -222,7 +223,6 @@ w'(b)&=\frac{Mb}{K(1+\nu)(1-\beta^2)}
  \left(\beta^2+\frac{1+\nu}{1-\nu}\right).
 \end{align*}
 
-\clearpage
 \TTtable[Original Tables 7--8, pp.\ D.9--D.10]{tab:plates-annular-ma}{Annular plate: moment at supported edge $a$}
 \AnnularCase{ma}{$M$ is positive when $m_r(a)=M$.}
 \PlateMaterial

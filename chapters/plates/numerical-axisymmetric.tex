@@ -68,7 +68,8 @@ columns/d2/.style={column name={#3},column type=r}]{#1}
 \end{center}}
 \clearpage
 \TTtable[Original Table 9, p.\ D.11]{tab:plates-d11}{Circular plate: ring line load $P$}
-\TTgeometry{\PlateNumericSketch{disc}{P}}{$a=r_o$, $b=$ load radius, $\beta=b/a$, $r_j=ja/4$.
+\TTgeometry{\PlateNumericSketch{disc}{P}}{\raggedright
+$a=r_o$, $b=$ load radius, $\beta=b/a$, $r_j=ja/4$.
 \par $j=0,\ldots,4$, $\nu=0.2$, $K=Et^3/11.52$.
 \par $P$: circumferential line load [force/length]; $p$: pressure [force/area]; $M$: edge moment per unit length.
 }
@@ -78,7 +79,8 @@ columns/d2/.style={column name={#3},column type=r}]{#1}
 \PlateCoeffTableTwo{data/plates/t9-d11-hoop.csv}{$w(0)$}{$w(b)$}{Multiply columns $0$--$4$ by $Pa$; $w(0)$ and $w(b)$ by $Pa^3/K$.}
 \clearpage
 \TTtable[Original Table 9, p.\ D.12]{tab:plates-d12}{Circular plate: pressure $p$ on $r\le b$}
-\TTgeometry{\PlateNumericSketch{disc}{p}}{$a=r_o$, $b=$ load radius, $\beta=b/a$, $r_j=ja/4$.
+\TTgeometry{\PlateNumericSketch{disc}{p}}{\raggedright
+$a=r_o$, $b=$ load radius, $\beta=b/a$, $r_j=ja/4$.
 \par $j=0,\ldots,4$, $\nu=0.2$, $K=Et^3/11.52$.
 \par $P$: circumferential line load [force/length]; $p$: pressure [force/area]; $M$: edge moment per unit length.
 }
@@ -88,7 +90,8 @@ columns/d2/.style={column name={#3},column type=r}]{#1}
 \PlateCoeffTableTwo{data/plates/t9-d12-hoop.csv}{$w(0)$}{$w(b)$}{Multiply columns $0$--$4$ by $pa^2$; $w(0)$ and $w(b)$ by $pa^4/K$.}
 \clearpage
 \TTtable[Original Table 10, p.\ D.13]{tab:plates-d13}{Annular plate: inner support, outer ring line load $P$}
-\TTgeometry{\PlateNumericSketch{inner}{P}}{$a=r_i$, $b=r_o$, $\beta=b/a>1$, $c=(b-a)/4$, $r_j=a+jc$.
+\TTgeometry{\PlateNumericSketch{inner}{P}}{\raggedright
+$a=r_i$, $b=r_o$, $\beta=b/a>1$, $c=(b-a)/4$, $r_j=a+jc$.
 \par $j=0,\ldots,4$, $\nu=0.2$, $K=Et^3/11.52$.
 \par $P$: circumferential line load [force/length]; $p$: pressure [force/area]; $M$: edge moment per unit length.
 }
@@ -98,7 +101,8 @@ columns/d2/.style={column name={#3},column type=r}]{#1}
 \PlateCoeffTableTwo{data/plates/t10-d13-hoop.csv}{$w'(a)$}{$w'(b)$}{Multiply columns $0$--$4$ by $Pa$; $w'(a)$ and $w'(b)$ by $Pa^2/K$.}
 \clearpage
 \TTtable[Original Table 10, p.\ D.14]{tab:plates-d14}{Annular plate: inner support, uniform pressure $p$}
-\TTgeometry{\PlateNumericSketch{inner}{p}}{$a=r_i$, $b=r_o$, $\beta=b/a>1$, $c=(b-a)/4$, $r_j=a+jc$.
+\TTgeometry{\PlateNumericSketch{inner}{p}}{\raggedright
+$a=r_i$, $b=r_o$, $\beta=b/a>1$, $c=(b-a)/4$, $r_j=a+jc$.
 \par $j=0,\ldots,4$, $\nu=0.2$, $K=Et^3/11.52$.
 \par $P$: circumferential line load [force/length]; $p$: pressure [force/area]; $M$: edge moment per unit length.
 }
@@ -108,7 +112,8 @@ columns/d2/.style={column name={#3},column type=r}]{#1}
 \PlateCoeffTableTwo{data/plates/t10-d14-hoop.csv}{$w'(a)$}{$w'(b)$}{Multiply columns $0$--$4$ by $pa^2$; $w'(a)$ and $w'(b)$ by $pa^3/K$.}
 \clearpage
 \TTtable[Original Table 11, p.\ D.15]{tab:plates-d15}{Annular plate: inner support, outer edge moment $M$}
-\TTgeometry{\PlateNumericSketch{inner}{Mouter}}{$a=r_i$, $b=r_o$, $\beta=b/a>1$, $c=(b-a)/4$, $r_j=a+jc$.
+\TTgeometry{\PlateNumericSketch{inner}{Mouter}}{\raggedright
+$a=r_i$, $b=r_o$, $\beta=b/a>1$, $c=(b-a)/4$, $r_j=a+jc$.
 \par $j=0,\ldots,4$, $\nu=0.2$, $K=Et^3/11.52$.
 \par $P$: circumferential line load [force/length]; $p$: pressure [force/area]; $M$: edge moment per unit length.
 \par Positive $M$ means $m_r=M$ at the loaded edge. The original moment coefficients are independent of $\nu$; deflection and slope coefficients use $\nu=0.2$.}
@@ -118,7 +123,8 @@ columns/d2/.style={column name={#3},column type=r}]{#1}
 \PlateCoeffTableTwo{data/plates/t11-d15-hoop.csv}{$w'(a)$}{$w'(b)$}{Multiply columns $0$--$4$ by $M$; $w'(a)$ and $w'(b)$ by $Ma/K$.}
 \clearpage
 \TTtable[Original Table 11, p.\ D.16]{tab:plates-d16}{Annular plate: inner support, inner edge moment $M$}
-\TTgeometry{\PlateNumericSketch{inner}{Minner}}{$a=r_i$, $b=r_o$, $\beta=b/a>1$, $c=(b-a)/4$, $r_j=a+jc$.
+\TTgeometry{\PlateNumericSketch{inner}{Minner}}{\raggedright
+$a=r_i$, $b=r_o$, $\beta=b/a>1$, $c=(b-a)/4$, $r_j=a+jc$.
 \par $j=0,\ldots,4$, $\nu=0.2$, $K=Et^3/11.52$.
 \par $P$: circumferential line load [force/length]; $p$: pressure [force/area]; $M$: edge moment per unit length.
 \par Positive $M$ means $m_r=M$ at the loaded edge. The original moment coefficients are independent of $\nu$; deflection and slope coefficients use $\nu=0.2$.}
@@ -128,7 +134,8 @@ columns/d2/.style={column name={#3},column type=r}]{#1}
 \PlateCoeffTableTwo{data/plates/t11-d16-hoop.csv}{$w'(a)$}{$w'(b)$}{Multiply columns $0$--$4$ by $M$; $w'(a)$ and $w'(b)$ by $Ma/K$.}
 \clearpage
 \TTtable[Original Table 12, p.\ D.17]{tab:plates-d17}{Annular plate: outer support, inner ring line load $P$}
-\TTgeometry{\PlateNumericSketch{outer}{P}}{$a=r_o$, $b=r_i$, $\beta=b/a<1$, $c=(a-b)/4$, $r_j=b+jc$.
+\TTgeometry{\PlateNumericSketch{outer}{P}}{\raggedright
+$a=r_o$, $b=r_i$, $\beta=b/a<1$, $c=(a-b)/4$, $r_j=b+jc$.
 \par $j=0,\ldots,4$, $\nu=0.2$, $K=Et^3/11.52$.
 \par $P$: circumferential line load [force/length]; $p$: pressure [force/area]; $M$: edge moment per unit length.
 }
@@ -138,7 +145,8 @@ columns/d2/.style={column name={#3},column type=r}]{#1}
 \PlateCoeffTableTwo{data/plates/t12-d17-hoop.csv}{$w'(a)$}{$w'(b)$}{Multiply columns $0$--$4$ by $Pa$; $w'(a)$ and $w'(b)$ by $Pa^2/K$.}
 \clearpage
 \TTtable[Original Table 12, p.\ D.18]{tab:plates-d18}{Annular plate: outer support, uniform pressure $p$}
-\TTgeometry{\PlateNumericSketch{outer}{p}}{$a=r_o$, $b=r_i$, $\beta=b/a<1$, $c=(a-b)/4$, $r_j=b+jc$.
+\TTgeometry{\PlateNumericSketch{outer}{p}}{\raggedright
+$a=r_o$, $b=r_i$, $\beta=b/a<1$, $c=(a-b)/4$, $r_j=b+jc$.
 \par $j=0,\ldots,4$, $\nu=0.2$, $K=Et^3/11.52$.
 \par $P$: circumferential line load [force/length]; $p$: pressure [force/area]; $M$: edge moment per unit length.
 }
@@ -148,7 +156,8 @@ columns/d2/.style={column name={#3},column type=r}]{#1}
 \PlateCoeffTableTwo{data/plates/t12-d18-hoop.csv}{$w'(a)$}{$w'(b)$}{Multiply columns $0$--$4$ by $pa^2$; $w'(a)$ and $w'(b)$ by $pa^3/K$.}
 \clearpage
 \TTtable[Original Table 13, p.\ D.19]{tab:plates-d19}{Annular plate: outer support, outer edge moment $M$}
-\TTgeometry{\PlateNumericSketch{outer}{Mouter}}{$a=r_o$, $b=r_i$, $\beta=b/a<1$, $c=(a-b)/4$, $r_j=b+jc$.
+\TTgeometry{\PlateNumericSketch{outer}{Mouter}}{\raggedright
+$a=r_o$, $b=r_i$, $\beta=b/a<1$, $c=(a-b)/4$, $r_j=b+jc$.
 \par $j=0,\ldots,4$, $\nu=0.2$, $K=Et^3/11.52$.
 \par $P$: circumferential line load [force/length]; $p$: pressure [force/area]; $M$: edge moment per unit length.
 \par Positive $M$ means $m_r=M$ at the loaded edge. The original moment coefficients are independent of $\nu$; deflection and slope coefficients use $\nu=0.2$.}
@@ -158,7 +167,8 @@ columns/d2/.style={column name={#3},column type=r}]{#1}
 \PlateCoeffTableTwo{data/plates/t13-d19-hoop.csv}{$w'(a)$}{$w'(b)$}{Multiply columns $0$--$4$ by $M$; $w'(a)$ and $w'(b)$ by $Ma/K$.}
 \clearpage
 \TTtable[Original Table 13, p.\ D.20]{tab:plates-d20}{Annular plate: outer support, inner edge moment $M$}
-\TTgeometry{\PlateNumericSketch{outer}{Minner}}{$a=r_o$, $b=r_i$, $\beta=b/a<1$, $c=(a-b)/4$, $r_j=b+jc$.
+\TTgeometry{\PlateNumericSketch{outer}{Minner}}{\raggedright
+$a=r_o$, $b=r_i$, $\beta=b/a<1$, $c=(a-b)/4$, $r_j=b+jc$.
 \par $j=0,\ldots,4$, $\nu=0.2$, $K=Et^3/11.52$.
 \par $P$: circumferential line load [force/length]; $p$: pressure [force/area]; $M$: edge moment per unit length.
 \par Positive $M$ means $m_r=M$ at the loaded edge. The original moment coefficients are independent of $\nu$; deflection and slope coefficients use $\nu=0.2$.}

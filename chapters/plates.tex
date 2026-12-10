@@ -1,5 +1,40 @@
 \TTsection{Plates}
-\TTnote{Phase 1 working draft. All original Tables 2--13 are represented; see verification notes for outstanding checks. Original source numbers are given in each table heading.}
+\TTblock{Table selection}{Select the geometry, support and load case before reading a coefficient. The source table number is printed in every heading.}
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\toprule
+\TTth{Geometry} & \TTth{Load / purpose} & \TTth{Original / page}\\
+\midrule
+Rectangular & Uniform load, fixed or simply supported edges & T2 / \pageref{tab:plates-t2-1}\\
+& Partial restraint, field and support moments & T3 / \pageref{tab:plates-t3-1}\\
+& Sinusoidal edge moment & T4 / \pageref{tab:plates-t4}\\
+\midrule
+Circular & Uniform pressure, point force, patch, ring load, moment & T5--6 / \pageref{tab:plates-circular-pressure}\\
+& Numerical ring load / patch, $\nu=0.2$ & T9 / \pageref{tab:plates-d11}\\
+\midrule
+Annular & Analytical pressure, line load or edge moment & T7--8 / \pageref{tab:plates-annular-pressure}\\
+& Inner support: line load / pressure & T10 / \pageref{tab:plates-d13}\\
+& Inner support: moments & T11 / \pageref{tab:plates-d15}\\
+& Outer support: line load / pressure & T12 / \pageref{tab:plates-d17}\\
+& Outer support: moments & T13 / \pageref{tab:plates-d19}\\
+\bottomrule
+\end{tabularx}
+\TTblock{Notation and units}{%
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\toprule
+\TTth{Symbol}&\TTth{Meaning}&\TTth{Typical unit}\\
+\midrule
+$t$ & Plate thickness ($h$ or $d$ in exams) & m\\
+$E,\nu$ & Young's modulus, Poisson's ratio & kN/m$^2$, --\\
+$K$ & Plate bending stiffness ($B$ in some exams) & kNm\\
+$p$ & Surface load ($q$ in some exams) & kN/m$^2$\\
+$P$ & Circumferential line load & kN/m\\
+$P_0$ & Total central point force & kN\\
+$M,m_r,m_\theta$ & Applied edge and internal bending moments per unit width & kNm/m\\
+$w,w'$ & Deflection and radial derivative & m, --\\
+\bottomrule
+\end{tabularx}}
+\TTformula{K=\frac{Et^3}{12(1-\nu^2)}}
+\TTnote{In annular plate tables, $a$ is the supported radius and $b$ the other radius, not automatically the inner and outer radii. Use $\beta=b/a$ as defined in the source; for full circular plates $a=r_o$. The analytical tables are not restricted to $\nu=0.2$. For the numerical tables T9--13, this value is mandatory. The sign of the edge load $P$ for inner support differs between T7--8 and T10; check the arrows. Keep separate load-case contributions and superpose only after applying their signs and factors.}
 \input{chapters/plates/rectangular}
 \input{chapters/plates/analytical-axisymmetric}
 \input{chapters/plates/numerical-axisymmetric}
